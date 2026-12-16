@@ -1,0 +1,15 @@
+# Build objects
+*.o
+*.so
+*.dll
+
+# C++ Libraries
+src/libxlsxwriter/*
+src/sundials/*
+
+# C++ Build Libraries
+src/sundials-install/
+src/libxlsxwriter-install/
+
+# Results
+results/

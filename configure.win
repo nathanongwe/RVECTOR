@@ -1,0 +1,58 @@
+#!/bin/sh
+
+if [ -d "src/sundials-install/lib" ] && [ -d "src/libxlsxwriter-install/lib" ]; then
+  exit 0
+fi
+
+CC=$(R CMD config CC)
+CFLAGS=$(R CMD config CFLAGS)
+PKG_ROOT=$(cygpath -m "$(pwd)")
+
+# 1. Build SUNDIALS if not yet installed
+if [ ! -d "src/sundials-install/lib" ]; then
+  cmake -S "$PKG_ROOT/src/sundials" -B "$PKG_ROOT/src/sundials-build" \
+    -G "Unix Makefiles" \
+    -DCMAKE_C_COMPILER="$CC" \
+    -DCMAKE_C_FLAGS="$CFLAGS" \
+    -DCMAKE_POSITION_INDEPENDENT_CODE=ON \
+    -DCMAKE_INSTALL_PREFIX="$PKG_ROOT/src/sundials-install" \
+    -DCMAKE_INSTALL_LIBDIR=lib \
+    -DBUILD_SHARED_LIBS=OFF \
+    -DBUILD_STATIC_LIBS=ON \
+    -DBUILD_CVODE=ON \
+    -DBUILD_CVODES=OFF \
+    -DBUILD_ARKODE=OFF \
+    -DBUILD_IDA=OFF \
+    -DBUILD_IDAS=OFF \
+    -DBUILD_KINSOL=OFF \
+    -DEXAMPLES_ENABLE_C=OFF \
+    -DEXAMPLES_ENABLE_CXX=OFF \
+    -DBUILD_TESTING=OFF \
+    -DENABLE_MPI=OFF \
+    -DENABLE_OPENMP=OFF \
+    -DENABLE_PTHREAD=OFF \
+    -DENABLE_CUDA=OFF \
+    -DENABLE_HIP=OFF \
+    -DENABLE_SYCL=OFF
+
+  cmake --build "$PKG_ROOT/src/sundials-build" --target install -j4
+  rm -rf "$PKG_ROOT/src/sundials-build"
+fi
+
+# 2. Build libxlsxwriter if not yet installed
+if [ ! -d "src/libxlsxwriter-install/lib" ]; then
+  cmake -S "$PKG_ROOT/src/libxlsxwriter" -B "$PKG_ROOT/src/libxlsxwriter-build" \
+    -G "Unix Makefiles" \
+    -DCMAKE_C_COMPILER="$CC" \
+    -DCMAKE_C_FLAGS="$CFLAGS" \
+    -DCMAKE_POSITION_INDEPENDENT_CODE=ON \
+    -DCMAKE_INSTALL_PREFIX="$PKG_ROOT/src/libxlsxwriter-install" \
+    -DCMAKE_INSTALL_LIBDIR=lib \
+    -DBUILD_SHARED_LIBS=OFF \
+    -DBUILD_TESTS=OFF \
+    -DBUILD_EXAMPLES=OFF \
+    -DUSE_STANDARD_TMPFILE=ON
+
+  cmake --build "$PKG_ROOT/src/libxlsxwriter-build" --target install -j4
+  rm -rf "$PKG_ROOT/src/libxlsxwriter-build"
+fi

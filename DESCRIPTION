@@ -1,0 +1,17 @@
+Package: RVECTOR
+Title: Digital Twin Model of Nirmatrelvir-Ritonavir Trials
+Version: 0.1.0
+Authors@R: 
+    person("Nathan", "Ong", , "NATH0034@e.ntu.edu.sg", role = c("aut", "cre"))
+Description: A proof-of-concept R wrapper around a C++ implementation of the
+    Digital Twin model for Nirmatrelvir-Ritonavir trials. Uses 'SUNDIALS',
+    'OpenMP', and 'libxlsxwriter' to demonstrate performance gains beyond
+    pure R while maintaining high code commonality with VECTOR app.
+License: MIT
+Config/roxygen2/version: 8.1.1
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+LinkingTo: 
+    cpp11
+SystemRequirements: C++17, OpenMP, CMake
+OS_type: windows

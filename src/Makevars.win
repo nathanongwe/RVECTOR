@@ -1,0 +1,9 @@
+PKG_CPPFLAGS = -DSUNDIALS_STATIC_DEFINE \
+               -I./sundials-install/include \
+               -I./libxlsxwriter-install/include
+
+PKG_CXXFLAGS = $(SHLIB_OPENMP_CXXFLAGS)
+
+PKG_LIBS = $(SHLIB_OPENMP_CXXFLAGS) \
+           -L./sundials-install/lib -lsundials_cvode -lsundials_nvecserial -lsundials_core \
+           -L./libxlsxwriter-install/lib -lxlsxwriter -lz
